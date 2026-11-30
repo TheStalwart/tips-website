@@ -118,6 +118,17 @@ When installed on "unsupported" hardware as described in previous sections, Wind
 - [Intel/AMD x86-64 version](https://catalog.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/fa84cc49-18b2-4c26-b389-90c96e6ae0d2/public/windows11.0-kb5054156-x64_a0c1638cbcf4cf33dbe9a5bef69db374b4786974.msu)
 - [ARM64 version](https://catalog.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/78b265e5-83a8-4e0a-9060-efbe0bac5bde/public/windows11.0-kb5054156-arm64_3d5c91aaeb08a87e0717f263ad4a61186746e465.msu)
 
+## Update 25H2 to 26H2 on unsupported hardware
+
+When installed on "unsupported" hardware as described in previous sections,
+Windows Update _will not_ automatically update 25H2 to 26H2.
+This can be fixed by manually installing
+[KB5121794](https://support.microsoft.com/en-us/servicing/os/windows-11/2026/09/kb5121794-feature-update-to-windows-11-version-26h2) (The 26H2 enablement package)
+over 24H2 or 25H2 build 26100.9546 (or newer):
+
+- [Intel/AMD x86-64 version](https://catalog.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/94520a88-858f-4832-a57d-7211f6d84a4e/public/Windows11.0-KB5121794-x64_5e20a3cce48d6611b16bdec42b07167f5456586a.msu)
+- [ARM64 version](https://catalog.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/9d8dc3d0-9cbf-4eb1-9411-722e3e6a19b3/public/Windows11.0-KB5121794-arm64_77a76caf2d362bb293a4d18058388f2717365abe.msu)
+
 ## Leaving Windows Insider Release Preview
 
 The "Unenroll this device when the next version of Windows releases" feature of Windows Update is broken as of Late 2025.
