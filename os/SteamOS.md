@@ -167,7 +167,7 @@ for SteamOS Game Mode to have write access:
 
 ```sh
 sudo mount -a
-sudo chown -R deck:deck ~/raid0-hdd
+sudo chown deck:deck ~/raid0-hdd
 ```
 
 Open `Steam Settings -> Storage -> Add Drive`.
