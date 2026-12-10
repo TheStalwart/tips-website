@@ -116,3 +116,61 @@ The unfortunate reality is, [more money does not mean more FPS](https://www.yout
 SteamOS uses a single UNIX user for all Steam accounts.
 
 As far as i see, saved passwords, sessions, cookies etc. are not encrypted by default, with no convenient way to enable storage encryption. If you log into e.g. Discord, your session can be stolen by _any other Steam account_ logging into Gaming Mode and switching to Desktop Mode.
+
+## Use RAID-0 for Game Library
+
+This guide assumes SteamOS is installed on `/dev/sda`,
+and the drives to be used for RAID-0 volume are `/dev/sdb` and `/dev/sdc`.
+
+Make sure the password for user `deck` is set and `sudo` is ready to use.
+
+Clean out existing partitions from the hard drives,
+then create a new btrfs volume spanning multiple drives:
+
+```sh
+sudo mkfs.btrfs -d raid0 -m raid0 -f /dev/sdb /dev/sdc
+```
+
+SteamOS will only automount ext4 volumes,
+so the newly created RAID-0 array needs to be mounted manually.
+
+Create a mount point:
+
+```sh
+mkdir -p ~/raid0-hdd
+```
+
+Discover the UUID of the created RAID-0 array:
+
+```sh
+sudo blkid -s UUID
+```
+
+Edit the `/etc/fstab` file,
+e.g. with `sudo nano /etc/fstab`,
+and add the a entry
+to mount the array on system startup:
+
+```fstab
+UUID=00000000-0000-0000-0000-000000000000 /home/deck/raid0-hdd btrfs defaults,nofail,x-systemd.device-timeout=5s,compress=zstd:3,noatime 0 0
+```
+
+When updating, SteamOS sometimes resets the `/etc/fstab`,
+so keep a backup in the home directory:
+
+```sh
+cp /etc/fstab ~/fstab
+```
+
+Mount the array and change root ownership
+for SteamOS Game Mode to have write access:
+
+```sh
+sudo mount -a
+sudo chown -R deck:deck ~/raid0-hdd
+```
+
+Open `Steam Settings -> Storage -> Add Drive`.
+Steam should suggest `/home/deck/raid0-hdd` as a new Steam library folder,
+select this path.
+Optionally, `Rename Library` and `Make Default`.
