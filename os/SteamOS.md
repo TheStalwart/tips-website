@@ -117,7 +117,7 @@ SteamOS uses a single UNIX user for all Steam accounts.
 
 As far as i see, saved passwords, sessions, cookies etc. are not encrypted by default, with no convenient way to enable storage encryption. If you log into e.g. Discord, your session can be stolen by _any other Steam account_ logging into Gaming Mode and switching to Desktop Mode.
 
-## Use RAID-0 for Game Library
+## RAID-0 for Game Library
 
 This guide assumes SteamOS is installed on `/dev/sda`,
 and the drives to be used for RAID-0 volume are `/dev/sdb` and `/dev/sdc`.
