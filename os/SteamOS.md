@@ -113,6 +113,15 @@ With AMD GPUs, SteamOS and Bazzite in Game Mode use ~400MB less VRAM than clean 
 
 The unfortunate reality is, [more money does not mean more FPS](https://www.youtube.com/watch?v=ovOx4_8ajZ8).
 
+## Steam UI and/or games are blurry
+
+Because [Google can't fix Wayland support in Chrome for 7 years now](https://github.com/chromiumembedded/cef/issues/2804),
+both Steam UI and games ran via Proton are output via X11,
+and therefore don't do fractional scaling well.
+Set desktop scaling to 100%/200%
+or try forcing Wayland output for specific games
+(but expect issues with overlays and Steam Input).
+
 ## Security Issues
 
 SteamOS uses a single UNIX user for all Steam accounts.
