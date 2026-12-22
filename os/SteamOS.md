@@ -141,6 +141,20 @@ To enable SSHd on every boot (not recommended):
 sudo systemctl enable --now sshd
 ```
 
+## Debugging direct scanout
+
+Since RDNA1,
+Gamescope should be able to render games via direct scanout
+if performance overlay and color grading are disabled.
+
+To debug the options that force the game rendering through the compositor,
+enable compositor debug marks:
+
+```sh
+gamescopectl composite_debug 1   # marks on
+gamescopectl composite_debug 0   # off again
+```
+
 ## Security Issues
 
 SteamOS uses a single UNIX user for all Steam accounts.
