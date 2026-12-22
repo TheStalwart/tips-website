@@ -122,6 +122,25 @@ Set desktop scaling to 100%/200%
 or try forcing Wayland output for specific games
 (but expect issues with overlays and Steam Input).
 
+## Terminal access while in Game Mode
+
+One option is to switch to `tty4` by pressing `Ctrl+Alt+F4`.
+To get back - press `Ctrl+Alt+F1`.
+
+The other option is to connect to the machine via SSH.
+
+To run SSHd until next reboot:
+
+```sh
+sudo systemctl start sshd
+```
+
+To enable SSHd on every boot (not recommended):
+
+```sh    # if you haven't set one
+sudo systemctl enable --now sshd
+```
+
 ## Security Issues
 
 SteamOS uses a single UNIX user for all Steam accounts.
