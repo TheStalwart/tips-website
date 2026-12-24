@@ -100,14 +100,8 @@ steamos-update
 
 ## Button mapping in Game Mode
 
-Short answer:
-
 - STEAM: Shift+Tab or Ctrl+1
 - OOO: Ctrl+Shift+Tab or Ctrl+2
-
-Long answer: you really want to use a game controller,
-because [the rest of the keybinds](https://blog.jadaml.website/2025/06/02/control-steam-deck-with-the-keyboard/)
-are more of a workaround than intended control scheme.
 
 ## sudo in Desktop Mode
 
